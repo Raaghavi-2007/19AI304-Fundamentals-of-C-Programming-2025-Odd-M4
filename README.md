@@ -41,7 +41,70 @@
 ### Step 14: 
   Stop
 # Program:
+```
+#include <stdio.h>
+
+void validateDate()
+{
+    int dd, mm, yy;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    scanf("%d/%d/%d", &dd, &mm, &yy);
+
+    if (yy < 1900 || yy > 9999)
+    {
+        printf("Year is not valid");
+    }
+    else if (mm < 1 || mm > 12)
+    {
+        printf("Month is not valid");
+    }
+    else
+    {
+        if (mm == 2)
+        {
+            if ((yy % 400 == 0) || (yy % 4 == 0 && yy % 100 != 0))
+            {
+                if (dd >= 1 && dd <= 29)
+                    printf("Date is valid.");
+                else
+                    printf("Date is invalid.");
+            }
+            else
+            {
+                if (dd >= 1 && dd <= 28)
+                    printf("Date is valid.");
+                else
+                    printf("Date is invalid.");
+            }
+        }
+        else if (mm == 4 || mm == 6 || mm == 9 || mm == 11)
+        {
+            if (dd >= 1 && dd <= 30)
+                printf("Date is valid.");
+            else
+                printf("Date is invalid.");
+        }
+        else
+        {
+            if (dd >= 1 && dd <= 31)
+                printf("Date is valid.");
+            else
+                printf("Date is invalid.");
+        }
+    }
+}
+
+int main()
+{
+    validateDate();
+    return 0;
+}
+```
 # Output:
+
+<img width="1911" height="687" alt="image" src="https://github.com/user-attachments/assets/2a77497d-dc03-402d-85a2-bd33227245d6" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +152,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int max(int a, int b)
+{
+    if (a > b)
+        return a;
+    else
+        return b;
+}
+
+int min(int a, int b)
+{
+    if (a > b)
+        return b;
+    else
+        return a;
+}
+
+int main()
+{
+    int num1, num2, maximum, minimum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    printf("Maximum = %d\n", maximum);
+    printf("Minimum = %d\n", minimum);
+
+    return 0;
+}
+```
 # Output:
+
+<img width="1917" height="692" alt="image" src="https://github.com/user-attachments/assets/8556e173-37b7-4c58-b9c1-3bb52c879485" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +238,50 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+```
+#include <stdio.h>
+
+float celtof()
+{
+    float C, F;
+
+    printf("Enter the temperature in Celsius: ");
+    scanf("%f", &C);
+
+    F = (C * 9 / 5) + 32;
+
+    return F;
+}
+
+float ftocel()
+{
+    float f, celsius;
+
+    printf("Enter the temperature in Fahrenheit: ");
+    scanf("%f", &f);
+
+    celsius = (f - 32) * 5 / 9;
+
+    return celsius;
+}
+
+int main()
+{
+    float F, C;
+
+    F = celtof();
+    printf("Temperature in Fahrenheit = %.2f\n", F);
+
+    C = ftocel();
+    printf("Temperature in Celsius = %.2f\n", C);
+
+    return 0;
+}
+```
 # Output:
+
+<img width="1907" height="687" alt="image" src="https://github.com/user-attachments/assets/3faae0e7-8c19-4f0a-a364-db4ac27e0364" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +329,61 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+```
+#include <stdio.h>
+
+#define R 4
+#define C 4
+
+void spiralPrint(int m, int n, int a[R][C])
+{
+    int k = 0, l = 0, i;
+
+    while (k < m && l < n)
+    {
+        for (i = l; i < n; i++)
+            printf("%d ", a[k][i]);
+        k++;
+
+        for (i = k; i < m; i++)
+            printf("%d ", a[i][n - 1]);
+        n--;
+
+        if (k < m)
+        {
+            for (i = n - 1; i >= l; i--)
+                printf("%d ", a[m - 1][i]);
+            m--;
+        }
+
+        if (l < n)
+        {
+            for (i = m - 1; i >= k; i--)
+                printf("%d ", a[i][l]);
+            l++;
+        }
+    }
+}
+
+int main()
+{
+    int a[R][C] = {
+        {1, 2, 3, 4},
+        {5, 6, 7, 8},
+        {9, 10, 11, 12},
+        {13, 14, 15, 16}
+    };
+
+    printf("Spiral order: ");
+    spiralPrint(R, C, a);
+
+    return 0;
+}
+```
 # Output:
+
+<img width="1910" height="691" alt="image" src="https://github.com/user-attachments/assets/dff3770d-66ca-4e6c-86ad-d8e4ee9b946d" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +418,49 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+```
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+void convertFirstCLastC(char str[])
+{
+    int i, len;
+
+    len = strlen(str);
+
+    str[0] = toupper(str[0]);
+
+    for (i = 1; i < len - 1; i++)
+    {
+        if (str[i] == ' ')
+        {
+            str[i - 1] = toupper(str[i - 1]);
+            str[i + 1] = toupper(str[i + 1]);
+        }
+    }
+
+    str[len - 1] = toupper(str[len - 1]);
+}
+
+int main()
+{
+    char str[100];
+
+    printf("Enter a string: ");
+    scanf("%[^\n]", str);
+
+    convertFirstCLastC(str);
+
+    printf("Modified string: %s", str);
+
+    return 0;
+}
+```
 # Output:
+
+<img width="1897" height="687" alt="image" src="https://github.com/user-attachments/assets/0f9ac8dc-02da-4732-8889-55e918cafd0e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
